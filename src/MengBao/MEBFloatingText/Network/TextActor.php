@@ -80,6 +80,7 @@ final class TextActor
             $this->buildMetadata($nametag),
             new PropertySyncData([], []),
             [],
+            null, // 5.53 新增 passengerBlockData，浮空字实体不需要，和核心 FloatingTextParticle 一致
         ));
     }
 
