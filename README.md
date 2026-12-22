@@ -8,11 +8,13 @@ PocketMine-MP 5 floating text plugin.
 [![PHP](https://img.shields.io/badge/PHP-8.0%2B-purple)](https://www.php.net/)
 [![MEB交流群](https://img.shields.io/badge/MEB交流群-495262926-orange?style=flat-square&logo=tencentqq)](https://qun.qq.com/universal-share/share?ac=1&authKey=HJqOZiQeXeja5NyPiqbfbPPRGX6UdRYf%2FZ8jxAr5B52Bl8a2L4ZqpgQ4%2FZ2JTQ%2BG&busi_data=eyJncm91cENvZGUiOiI0OTUyNjI5MjYiLCJ0b2tlbiI6Imh4Q01pWkpkQVgvekFSK0cwbTJjWU5xdHFBMGJJN01qQVN6SmhRMUZHTmcwRzNBOXpvdlArcW1EaTRNcFI1MEsiLCJ1aW4iOiI4MjU1ODUzOTgifQ%3D%3D&data=_H46ENc_fxiIeBZm8xNKqFoGMVQ2ZbAayO2_xLQ7-24neRXx2M6uoWZqOCk2iPBw_MgYalDv4PNB8uOLvhl3ww&svctype=4&tempid=h5_group_info)
 
+![GitHub](https://img.shields.io/badge/GitHub-MEBFloatingText-181717?style=flat-square\&logo=github)
 
-| | |
-|---|---|
-| API | `5.0.0` |
-| Load | `POSTWORLD` |
+| 项目         | 值                       |
+| ---------- | ----------------------- |
+| API        | `5.0.0`                 |
+| Load       | `POSTWORLD`             |
+| Softdepend | `MEBForms` `MEBSociety` |
 
 ---
 

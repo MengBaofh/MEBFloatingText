@@ -17,4 +17,4 @@
 
 #### 其他
 
-1.本版新增的语言键位于 `resources/language/`，若你改过语言文件，请对照补齐 `var_rand`、`gui_line_*`、`gui_btn_line_*`、`move_outside_territory` 等键。
+1.本版新增的语言键位于 `resources/language/`，语言加载支持**缺失键自动补齐**：插件启动或重载时自动把内置文件中新增的键写回运行时文件，且不覆盖你已修改过的翻译值，无需手动对照补齐。

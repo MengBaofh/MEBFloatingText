@@ -71,6 +71,9 @@ final class LanguageManager
         $this->builtinData = $this->loadBuiltin($code);
         $this->current = $code;
 
+        // 把内置文件里存在、运行时文件缺失的键写回，省去服主手动补齐
+        $this->fillMissingKeys($file);
+
         if ($this->data === []) {
             $this->plugin->getLogger()->error("No language file could be loaded, messages will show raw keys");
             return;
@@ -106,6 +109,31 @@ final class LanguageManager
             return [];
         }
         return is_array($parsed) ? $parsed : [];
+    }
+
+    /**
+     * 将插件内置语言文件中存在、运行时文件缺失的键写回磁盘。
+     * 只补缺失项：运行时已有的键（含用户自定义翻译）保持不变。
+     * 这样插件升级新增的语言键无需用户手动编辑旧文件即可生效。
+     */
+    private function fillMissingKeys(?string $file): void
+    {
+        if ($file === null || $this->builtinData === []) {
+            return;
+        }
+        $runtime = new Config($file, Config::YAML);
+        $changed = false;
+        foreach ($this->builtinData as $key => $value) {
+            if (!$runtime->exists($key)) {
+                $runtime->set($key, $value);
+                $changed = true;
+            }
+        }
+        if ($changed) {
+            $runtime->save();
+            // 同步内存表，让本次加载立即包含补齐后的键
+            $this->data = $runtime->getAll();
+        }
     }
 
     private function getLanguageFile(string $code): ?string
